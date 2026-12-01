@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Discount Calculator</title>
+</head>
+<body>
+  <h1>Discount Calculator</h1>
+  <input id="price" type="number" value="100000" />
+  <input id="percent" type="number" value="10" />
+  <button onclick="calc()">Calculate</button>
+  <p id="result"></p>
+  <script src="./discount.js"></script>
+  <script>
+    function calc() {
+      const p = Number(document.getElementById("price").value);
+      const d = Number(document.getElementById("percent").value);
+      document.getElementById("result").textContent = "Final price: " + calculateDiscount(p, d);
+    }
+  </script>
+</body>
+</html>
