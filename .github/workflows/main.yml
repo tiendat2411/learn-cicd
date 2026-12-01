@@ -1,0 +1,23 @@
+name: First CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+      - name: Build application
+        run: echo "Building application..."
+      - name: Run tests
+        run: echo "All tests passed!"
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to server
+        run: echo "Deployed to server successfully!"
