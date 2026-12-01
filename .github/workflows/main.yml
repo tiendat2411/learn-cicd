@@ -1,8 +1,13 @@
-name: First CI/CD Pipeline
+name: Real CI/CD Pipeline
 
 on:
   push:
     branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   build-and-test:
@@ -10,14 +15,24 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
-      - name: Build application
-        run: echo "Building application..."
       - name: Run tests
         run: node --test
+      - name: Build application
+        run: |
+          mkdir -p dist
+          cp index.html discount.js dist/
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
 
   deploy:
     needs: build-and-test
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to server
-        run: echo "Deployed to server successfully!"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
