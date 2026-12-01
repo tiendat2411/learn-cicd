@@ -13,7 +13,7 @@ jobs:
       - name: Build application
         run: echo "Building application..."
       - name: Run tests
-        run: echo "All tests passed!"
+        run: node --test
 
   deploy:
     needs: build-and-test
